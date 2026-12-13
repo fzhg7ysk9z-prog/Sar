@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SARA — A Little World of Happiness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="1">
+  <!-- خلفية النجوم والقلوب -->
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+
+  <!-- ستارة الانتقال السينمائي -->
+  <div id="gateTransition" class="gate-transition" aria-hidden="true">
+    <div class="gate-door left"></div>
+    <div class="gate-door right"></div>
+    <div class="gate-emblem">SARA 💗</div>
+  </div>
+
+  <!-- الشريط العلوي -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-ar">عالم سارة</span>
+      <span class="brand-en">SARA — A Little World of Happiness</span>
+    </div>
+
+    <div class="progress-wrap" aria-label="تقدم الرحلة">
+      <div class="progress-bar" id="progressBar"></div>
+      <span class="progress-text" id="progressText">1 / 8</span>
+    </div>
+
+    <div class="topbar-actions">
+      <button id="soundToggle" class="icon-btn" type="button" aria-pressed="true" title="تشغيل أو إيقاف الصوت">
+        🔊 الصوت: يعمل
+      </button>
+      <button id="resetProgress" class="icon-btn subtle" type="button" title="إعادة ضبط البيانات المحفوظة">
+        ↺ إعادة ضبط
+      </button>
+    </div>
+  </header>
+
+  <!-- حاوية الصفحات الثماني -->
+  <main class="stage" id="stage">
+    <!-- 1. بوابة عالم سارة -->
+    <section class="page active" data-index="1" data-theme="portal">
+      <div class="portal-card glass">
+        <p class="kicker">SARA’S MAGICAL WORLD</p>
+        <p class="portal-lead">
+          «فيه شخص رجع لحياتي، ورجعت معه أشياء كثيرة حلوة… واليوم قررت أسوي له عالم كامل.»
+        </p>
+        <h1 class="typewriter-name" id="typewriterName" aria-label="سارة"></h1>
+        <p class="portal-sub">بوابة صغيرة صُنعت لتحتفي بعودتنا للتفاهم والصلح.</p>
+        <button id="enterWorldBtn" class="btn primary glow" type="button">
+          ادخلي عالمك يا سارة 💗
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. رسالة من القلب -->
+    <section class="page" data-index="2" data-theme="letter">
+      <div class="paper-letter">
+        <p class="kicker">A LETTER FROM MY HEART</p>
+        <h2>رسالة من القلب</h2>
+        <div id="letterStream" class="letter-body" aria-live="polite"></div>
+        <div class="letter-actions">
+          <button id="secretLetterBtn" class="btn gold" type="button">
+            افتحي الرسالة السرية ✉️
+          </button>
+        </div>
+        <div id="secretLetterBox" class="secret-box hidden">
+          <strong>رسالة مخفية لكِ وحدك:</strong>
+          <p>
+            مو لازم نكون كاملين طول الوقت عشان نكون بخير؛ يكفي إننا نرجع نختار بعض بهدوء، وضحكتك دايماً تسبق أي عتاب.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. مختبر الاعتذار -->
+    <section class="page" data-index="3" data-theme="lab">
+      <div class="lab-shell">
+        <p class="kicker">THE APOLOGY LAB 🧪</p>
+        <h2>نحاول نصنع خلطة تمنع الزعل وتكثر الضحك!</h2>
+
+        <div class="lab-grid">
+          <div class="ingredients-panel">
+            <h3>المكونات المتاحة</h3>
+            <div id="ingredientsList" class="ingredients-list"></div>
+          </div>
+
+          <div class="flask-panel">
+            <div class="flask" id="flask">
+              <div class="flask-liquid" id="flaskLiquid"></div>
+              <div class="flask-bubbles" id="flaskBubbles"></div>
+              <span class="flask-label" id="flaskCount">0 / 5</span>
+            </div>
+            <button id="mixBtn" class="btn primary" type="button" disabled>
+              ابدئي الخلط 🧪
+            </button>
+          </div>
+        </div>
+
+        <div id="labResult" class="lab-result hidden">
+          <p class="result-main">تم تصنيع خلطة الصلح بنجاح! نسبة التفاهم: 100%، نسبة الضحك: غير محدودة.</p>
+          <p class="result-note">تنبيه: هذه الخلطة لا تعمل بدون تفاهم الطرفين!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. مدينة الضحك -->
+    <section class="page" data-index="4" data-theme="laughter">
+      <div class="city-shell">
+        <p class="kicker">THE CITY OF LAUGHTER 😂</p>
+        <h2>مدينة الضحك</h2>
+
+        <div class="laughter-grid">
+          <div class="card-panel">
+            <div class="mascot" id="mascot" role="button" tabindex="0" aria-label="شخصية كرتونية متفاعلة">
+              😄
+            </div>
+            <p id="jokeText" class="joke-box">اضغطي الزر لتقرئي أول نكتة لطيفة في المدينة.</p>
+            <button id="laughBtn" class="btn primary" type="button">
+              اضغطي إذا تبغين تضحكين 😂
+            </button>
+          </div>
+
+          <div class="card-panel">
+            <h3>صندوق المفاجآت</h3>
+            <button id="giftBoxBtn" class="gift-box" type="button">🎁 افتحي الصندوق</button>
+            <p id="giftResult" class="gift-result">مفاجأة بانتظار ضغطة واحدة.</p>
+          </div>
+
+          <div class="card-panel wide">
+            <h3>لعبة: مين أكثر واحد عنيد؟</h3>
+            <div class="stubborn-actions">
+              <button class="btn soft stubborn-btn" data-choice="أنا" type="button">أنا</button>
+              <button class="btn soft stubborn-btn" data-choice="سارة" type="button">سارة</button>
+            </div>
+            <p id="stubbornVerdict" class="verdict"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. تحديات سارة -->
+    <section class="page" data-index="5" data-theme="challenge">
+      <div class="challenge-shell">
+        <p class="kicker">SARA’S CHALLENGE ZONE 🎮</p>
+        <h2>تحديات سارة</h2>
+
+        <div class="scores-strip" id="scoresStrip">
+          <span>الذاكرة: <strong id="scoreMemory">0</strong></span>
+          <span>الاختيارات: <strong id="scoreQuiz">0</strong></span>
+          <span>سرعة الضغط: <strong id="scoreClick">0</strong></span>
+        </div>
+
+        <div class="games-grid">
+          <!-- لعبة 1: الذاكرة -->
+          <div class="game-card">
+            <h3>1. لعبة الذاكرة</h3>
+            <div id="memoryBoard" class="memory-board"></div>
+            <button id="restartMemory" class="btn small soft" type="button">إعادة اللعبة</button>
+          </div>
+
+          <!-- لعبة 2: الاختيارات -->
+          <div class="game-card">
+            <h3>2. لعبة الاختيارات</h3>
+            <p id="quizQuestion" class="quiz-q"></p>
+            <div class="quiz-options">
+              <button class="btn small soft quiz-ans" data-who="أنا" type="button">أنا</button>
+              <button class="btn small soft quiz-ans" data-who="سارة" type="button">سارة</button>
+              <button class="btn small soft quiz-ans" data-who="بالتساوي" type="button">بالتساوي</button>
+            </div>
+            <p id="quizFeedback" class="quiz-fb"></p>
+          </div>
+
+          <!-- لعبة 3: تحدي سرعة الضغط -->
+          <div class="game-card">
+            <h3>3. تحدي سرعة الضغط (15 ثانية)</h3>
+            <div class="click-hud">
+              <span>الوقت: <strong id="clickTimer">15</strong>s</span>
+              <span>المجموع: <strong id="clickCount">0</strong></span>
+            </div>
+            <div id="clickArena" class="click-arena">
+              <button id="startClickGame" class="btn small primary" type="button">ابدئي التحدي</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="happinessBadge" class="badge-banner hidden">
+          🏆 مبروك يا سارة! تم تعيينك مديرة السعادة في هذا العالم.
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. متحف الذكريات الجميلة -->
+    <section class="page" data-index="6" data-theme="museum">
+      <div class="museum-shell">
+        <p class="kicker">THE MUSEUM OF LITTLE MOMENTS</p>
+        <h2>متحف الذكريات الجميلة</h2>
+        <p class="muted">اضغطي على أي إطار لقراءة رسالته المخفية، أو أضيفي ذكرى وصورة حقيقية من اختيارك.</p>
+
+        <div id="framesGrid" class="frames-grid"></div>
+
+        <form id="addMemoryForm" class="memory-form">
+          <h3>إضافة ذكرى أو صورة حقيقية</h3>
+          <div class="form-row">
+            <input type="text" id="memTitle" placeholder="عنوان الذكرى (اختياري)" required />
+            <input type="text" id="memNote" placeholder="عبارة أو رسالة مخفية" required />
+            <input type="file" id="memImage" accept="image/*" />
+            <button class="btn gold" type="submit">حفظ في المتحف</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 7. حديقة الأمنيات -->
+    <section class="page" data-index="7" data-theme="garden">
+      <div class="garden-shell">
+        <p class="kicker">THE GARDEN OF WISHES ✨</p>
+        <h2>خلينا نزرع أمنية حلوة للأيام الجاية.</h2>
+
+        <div class="garden-controls">
+          <div id="wishPresets" class="wish-presets"></div>
+          <form id="customWishForm" class="custom-wish-form">
+            <input type="text" id="customWishInput" placeholder="اكتبي أمنية خاصة بكِ يا سارة..." maxlength="120" />
+            <button class="btn primary" type="submit">ازرعي أمنيتي 🌸</button>
+          </form>
+        </div>
+
+        <div id="gardenPlot" class="garden-plot" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 8. النهاية التي تستحقها سارة -->
+    <section class="page" data-index="8" data-theme="finale">
+      <div class="finale-shell">
+        <div class="moon" aria-hidden="true"></div>
+        <p class="kicker">A NEW BEGINNING — FOR SARA</p>
+        <h1 class="finale-name">SARA</h1>
+        <div class="finale-text">
+          <p>وهنا تنتهي الرحلة… لكن الحكايات الحلوة ما تنتهي عند صفحة أخيرة.</p>
+          <p>سارة، شكراً لأننا رجعنا بخير.</p>
+          <p>ما أبغى أعدك إن كل الأيام بتكون مثالية، لكن أتمنى نكون دائماً أقدر على فهم بعض، وأسرع في التسامح، وأكثر حرصاً على الأشياء الحلوة اللي بيننا.</p>
+          <p>خلينا نخلي القادم أجمل من اللي فات.</p>
+          <p>وإذا قدرت أزرع ابتسامة واحدة على وجهك بهذا العالم الصغير، فهذا بالنسبة لي أجمل إنجاز.</p>
+        </div>
+
+        <button id="finalSurpriseBtn" class="btn glow gold" type="button">
+          اضغطي هنا للمفاجأة الأخيرة ✨
+        </button>
+
+        <div id="finalSurpriseBox" class="final-surprise hidden">
+          <p class="surprise-msg">
+            ابتسمي يا سارة، اليوم عندك مهمة رسمية: تكونين سعيدة، وممنوع إلغاء المهمة! 😂💗
+          </p>
+          <p class="made-with">MADE WITH CARE, JUST FOR YOU.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- شريط التنقل السفلي -->
+  <footer class="dock">
+    <button id="prevBtn" class="btn soft" type="button">→ السابق</button>
+    <nav id="pageDots" class="dots" aria-label="اختيار الصفحة"></nav>
+    <button id="nextBtn" class="btn primary" type="button">التالي ←</button>
+  </footer>
+
+  <!-- نافذة عرض الإطار في المتحف -->
+  <dialog id="frameDialog" class="frame-dialog">
+    <button id="closeDialog" class="close-dialog" type="button" aria-label="إغلاق">✕</button>
+    <img id="dialogImg" alt="" class="hidden" />
+    <h3 id="dialogTitle"></h3>
+    <p id="dialogHiddenMsg"></p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
